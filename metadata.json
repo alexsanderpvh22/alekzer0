@@ -1,0 +1,7 @@
+{
+  "name": "RC Berwal Controller",
+  "description": "A high-performance virtual steering wheel and throttle controller for ESP32-based RC trucks via Web Bluetooth. Includes an AI Mechanic to help you code your ESP32.",
+  "requestFramePermissions": [
+    "bluetooth"
+  ]
+}
