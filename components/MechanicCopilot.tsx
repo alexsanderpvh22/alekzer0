@@ -10,7 +10,7 @@ interface MechanicCopilotProps {
 const MechanicCopilot: React.FC<MechanicCopilotProps> = ({ isOpen, onClose }) => {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<CopilotMessage[]>([
-    { role: 'model', text: 'Hello! I am your Titan Mechanic. Need the ESP32 code or wiring help?' }
+    { role: 'model', text: 'Olá! Sou seu Mecânico Titan. Precisa do código ESP32 ou ajuda com a fiação?' }
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ const MechanicCopilot: React.FC<MechanicCopilotProps> = ({ isOpen, onClose }) =>
         <div className="bg-titan-900 p-4 border-b border-titan-700 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-titan-glow rounded-full animate-pulse" />
-            <h2 className="text-white font-bold text-lg">AI Mechanic</h2>
+            <h2 className="text-white font-bold text-lg">Mecânico IA</h2>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,7 +72,7 @@ const MechanicCopilot: React.FC<MechanicCopilotProps> = ({ isOpen, onClose }) =>
           {isLoading && (
             <div className="flex justify-start">
               <div className="bg-titan-700 text-gray-400 rounded-lg p-3 text-sm italic">
-                Analyzing request...
+                Analisando solicitação...
               </div>
             </div>
           )}
@@ -84,7 +84,7 @@ const MechanicCopilot: React.FC<MechanicCopilotProps> = ({ isOpen, onClose }) =>
           <input
             type="text"
             className="flex-1 bg-titan-900 text-white border border-titan-600 rounded-lg px-4 py-2 focus:outline-none focus:border-titan-glow transition-colors"
-            placeholder="Ask about ESP32 pinout, code, or BLE..."
+            placeholder="Pergunte sobre pinagem ESP32, código ou BLE..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
@@ -94,7 +94,7 @@ const MechanicCopilot: React.FC<MechanicCopilotProps> = ({ isOpen, onClose }) =>
             disabled={isLoading}
             className="bg-titan-glow hover:bg-sky-400 text-titan-900 font-bold px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
           >
-            Send
+            Enviar
           </button>
         </div>
       </div>

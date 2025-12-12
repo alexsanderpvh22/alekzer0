@@ -52,6 +52,13 @@ export interface ControlState {
   throttle: number; // 0 to 100 (Pedal Position)
 }
 
+export interface LightState {
+  headlights: boolean;
+  leftTurn: boolean;
+  rightTurn: boolean;
+  hazard: boolean;
+}
+
 export type Gear = 'P' | 'R' | 'N' | 'D';
 
 export interface LogEntry {

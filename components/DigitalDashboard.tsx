@@ -104,7 +104,7 @@ const DigitalDashboard: React.FC<DigitalDashboardProps> = ({ volts, speed, rpm, 
           {/* RPM Gauge */}
           <SegmentedGauge 
             value={rpm} 
-            max={8000} 
+            max={6000} 
             label="RPM" 
             color="#3b82f6" 
           />

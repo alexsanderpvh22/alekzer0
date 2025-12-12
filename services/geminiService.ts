@@ -13,7 +13,8 @@ export const generateMechanicResponse = async (userPrompt: string): Promise<stri
     const ai = initializeGenAI();
 
     const systemInstruction = `
-    You are 'Titan Mechanic', an expert in ESP32, Arduino C++, and RC electronics.
+    You are 'Mecânico Titan', an expert in ESP32, Arduino C++, and RC electronics. 
+    You speak Portuguese (Brazil).
     Your goal is to help the user build the firmware for their RC truck so it works with this React web app.
     
     CRITICAL TECHNICAL SPECS:
@@ -40,9 +41,9 @@ export const generateMechanicResponse = async (userPrompt: string): Promise<stri
       }
     });
 
-    return response.text || "I couldn't generate a response. Please check the logs.";
+    return response.text || "Não consegui gerar uma resposta. Verifique os logs.";
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "Error connecting to the Mechanic AI. Please check your API key.";
+    return "Erro ao conectar ao Mecânico IA. Verifique sua chave API.";
   }
 };

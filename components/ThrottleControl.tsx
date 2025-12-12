@@ -50,8 +50,8 @@ const ThrottleControl: React.FC<ThrottleControlProps> = ({ value, onChange, onRe
     <div className="relative h-48 w-16 md:h-80 md:w-24 sm:w-32 flex flex-col items-center justify-center select-none touch-none">
       
       {/* Labels */}
-      <div className="absolute -top-6 md:-top-8 text-titan-accent font-bold tracking-wider text-[10px] md:text-xs">MAX</div>
-      <div className="absolute -bottom-6 md:-bottom-8 text-gray-500 font-bold tracking-wider text-[10px] md:text-xs">IDLE</div>
+      <div className="absolute -top-6 md:-top-8 text-titan-accent font-bold tracking-wider text-[10px] md:text-xs">MÁX</div>
+      <div className="absolute -bottom-6 md:-bottom-8 text-gray-500 font-bold tracking-wider text-[10px] md:text-xs">MIN</div>
 
       {/* Track Background */}
       <div 

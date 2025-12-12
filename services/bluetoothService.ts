@@ -16,7 +16,7 @@ class BluetoothService {
 
   public async connect(): Promise<void> {
     if (!navigator.bluetooth) {
-      throw new Error("Bluetooth not supported. Please use Chrome/Edge on Android or Desktop.");
+      throw new Error("Bluetooth não suportado. Por favor use Chrome/Edge no Android ou Desktop.");
     }
 
     try {
@@ -34,7 +34,7 @@ class BluetoothService {
       });
 
       if (!this.device.gatt) {
-        throw new Error("Device does not support GATT.");
+        throw new Error("O dispositivo não suporta GATT.");
       }
 
       console.log("Connecting to GATT Server...");
@@ -66,13 +66,13 @@ class BluetoothService {
     } catch (error: any) {
       console.error("Bluetooth Connection Error:", error);
       if (error.name === 'NotFoundError') {
-        throw new Error("No device selected or found.");
+        throw new Error("Nenhum dispositivo selecionado ou encontrado.");
       } else if (error.name === 'SecurityError') {
-        throw new Error("Security check failed. Ensure you are using HTTPS or Localhost.");
+        throw new Error("Falha na verificação de segurança. Certifique-se de estar usando HTTPS ou Localhost.");
       } else if (!navigator.bluetooth) {
-        throw new Error("Bluetooth adapter not available in this context.");
+        throw new Error("Adaptador Bluetooth não disponível neste contexto.");
       } else {
-        throw new Error(error.message || "Connection failed.");
+        throw new Error(error.message || "Falha na conexão.");
       }
     }
   }
@@ -106,16 +106,17 @@ class BluetoothService {
       this.onReceiveCallback = callback;
   }
 
-  public async sendControl(steering: number, throttle: number): Promise<void> {
+  public async sendControl(steering: number, throttle: number, lights: number): Promise<void> {
     if (!this.txCharacteristic || !this.isConnected) {
       return;
     }
 
     const servoAngle = Math.round(steering + 90);
     const throttleValue = Math.round(throttle);
+    const lightsValue = Math.round(lights);
 
-    // Using JSON for robustness, though slightly heavier than raw bytes
-    const command = `{"s":${servoAngle},"t":${throttleValue}}`;
+    // Protocol: s = servo, t = throttle, l = lights (bitmask)
+    const command = `{"s":${servoAngle},"t":${throttleValue},"l":${lightsValue}}`;
     const encoder = new TextEncoder();
     const data = encoder.encode(command);
 

@@ -1,6 +1,6 @@
 {
-  "name": "RC Berwal Controller",
-  "description": "A high-performance virtual steering wheel and throttle controller for ESP32-based RC trucks via Web Bluetooth. Includes an AI Mechanic to help you code your ESP32.",
+  "name": "Controlador Berwal RC",
+  "description": "Um volante virtual de alta performance e controle de acelerador para caminhões RC baseados em ESP32 via Web Bluetooth. Inclui um Mecânico IA para ajudar você a programar seu ESP32.",
   "requestFramePermissions": [
     "bluetooth"
   ]

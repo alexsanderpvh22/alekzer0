@@ -8,10 +8,10 @@ interface GearboxSelectorProps {
 
 const GearboxSelector: React.FC<GearboxSelectorProps> = ({ currentGear, onChange }) => {
   const gears: { id: Gear; label: string; color: string }[] = [
-    { id: 'P', label: 'PARK', color: 'bg-blue-500' },
-    { id: 'R', label: 'REV', color: 'bg-titan-danger' },
-    { id: 'N', label: 'NEUT', color: 'bg-gray-500' },
-    { id: 'D', label: 'DRIVE', color: 'bg-green-500' },
+    { id: 'P', label: 'PARAR', color: 'bg-blue-500' },
+    { id: 'R', label: 'RÉ', color: 'bg-titan-danger' },
+    { id: 'N', label: 'NEUTRO', color: 'bg-gray-500' },
+    { id: 'D', label: 'ANDAR', color: 'bg-green-500' },
   ];
 
   return (
@@ -55,10 +55,10 @@ const GearboxSelector: React.FC<GearboxSelectorProps> = ({ currentGear, onChange
       
       {/* Description Text */}
       <div className="mt-2 text-[10px] md:text-xs font-mono text-titan-500 uppercase tracking-widest">
-        {currentGear === 'P' && "Precision Mode (20%)"}
-        {currentGear === 'R' && "Reverse Mode (20%)"}
-        {currentGear === 'N' && "Engine Disengaged"}
-        {currentGear === 'D' && "Full Power (Gradual)"}
+        {currentGear === 'P' && "Modo Precisão (20%)"}
+        {currentGear === 'R' && "Modo Ré (50%)"}
+        {currentGear === 'N' && "Motor Desengatado"}
+        {currentGear === 'D' && "Potência Total (Gradual)"}
       </div>
     </div>
   );
